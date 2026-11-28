@@ -1,17 +1,15 @@
 # MiraCombat
 
-## Version-specific JAR downloads
+## Downloads and compatibility
 
-| Paper version | Java | Filename | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraCombat_1.18.2.jar` | [Download legacy JAR](https://github.com/FiveSOCE/Mira-Combat/releases/download/dev-1.18.2/MiraCombat_1.18.2.jar) |
-| **1.21.11–26.2** | 21 baseline; newest server may require Java 25 | `MiraCombat_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Combat/releases/download/compat-modern-1.21.11-26.2/MiraCombat_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraCombat_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Combat/releases/download/dev-1.18.2/MiraCombat_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCombat_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Combat/releases/download/compat-modern-1.21.11-26.2/MiraCombat_1.21.11-26.2.jar) |
 
-Both named JAR assets are verified as published after successful CI builds. **Live PvP regression tests and Paper 1.19–1.21.10 verification are still outstanding.** Do not install both variants.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Combat/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Combat) · [All releases](https://github.com/FiveSOCE/Mira-Combat/releases)
-
-MiraCombat provides configurable old-school Factions combat: no modern attack cooldown, sprint-reset/knockback tuning, projectile and pearl controls, restricted modern items, and protected testing dummies.
 
 ## Dependencies and permissions
 
