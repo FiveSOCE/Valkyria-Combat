@@ -19,7 +19,7 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraCombatPlugin extends JavaPlugin {
+public class MiraCombatPlugin extends JavaPlugin {
     private MiraCore core;
     private CombatProfileService profiles;
     private ItemPolicyService itemPolicy;
@@ -29,6 +29,7 @@ public final class MiraCombatPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraCombat");
         saveDefaultConfig();
 
         core = MiraCoreProvider.require();
@@ -38,7 +39,7 @@ public final class MiraCombatPlugin extends JavaPlugin {
         dummies = new PvpDummyService(this);
         api = new MiraCombatApiImpl(this, profiles);
 
-        core.modules().register(this, "MiraCombat");
+        core.modules().register(this, "ValkyriaCombat");
         core.services().register(MiraCombatApi.class, api);
 
         getServer().getPluginManager().registerEvents(new CombatListener(this, profiles), this);
@@ -53,7 +54,7 @@ public final class MiraCombatPlugin extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, itemPolicy::sweepAll, 5L, 5L);
 
         MiraCombatCommand command = new MiraCombatCommand(this, core, profiles, dummies);
-        PluginCommand pluginCommand = getCommand("miracombat");
+        PluginCommand pluginCommand = getCommand("valkyriacombat");
         if (pluginCommand == null) {
             core.modules().setHealth(this, ModuleHealth.UNHEALTHY, "miracombat command missing from plugin.yml");
             throw new IllegalStateException("miracombat command missing from plugin.yml");
@@ -68,7 +69,7 @@ public final class MiraCombatPlugin extends JavaPlugin {
 
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Legacy combat, PvP dummies, item policy and world policy ready");
-        getLogger().info("MiraCombat v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaCombat v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override
