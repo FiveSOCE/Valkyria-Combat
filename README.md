@@ -5,10 +5,10 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCombat_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/dev-1.18.2/MiraCombat_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCombat_1.21.11-26.3.jar` | [Modern releases — CI pending](https://github.com/FiveSOCE/Valkyria-Combat/releases) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCombat_1.21.11-26.3.jar` | [Download modern ValkyriaCombat JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCombat_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaCombat rebranded modern JAR is waiting on CI compilation and release asset verification. Original 1.18.2 Mira JAR remains unchanged. In-game migration testing is outstanding.
+**Build status:** ValkyriaCombat passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
