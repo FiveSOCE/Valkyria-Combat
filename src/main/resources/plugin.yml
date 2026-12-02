@@ -10,7 +10,7 @@ depend: [MiraCore]
 commands:
   valkyriacombat:
     description: ValkyriaCombat administration and diagnostics.
-    usage: /miracombat <status|test|reload|apply|dummy>
+    usage: /valkyriacombat <status|test|reload|apply|dummy>
     aliases: [miracombat, mcombat]
     permission: miracombat.admin
 permissions:
@@ -20,3 +20,13 @@ permissions:
   miracombat.restricted-items.bypass:
     description: Allows possession and use of items disabled by MiraCombat.
     default: op
+  valkyriacombat.admin:
+    description: Valkyria compatibility alias for miracombat.admin.
+    default: op
+    children:
+      miracombat.admin: true
+  valkyriacombat.restricted-items.bypass:
+    description: Valkyria compatibility alias for miracombat.restricted-items.bypass.
+    default: op
+    children:
+      miracombat.restricted-items.bypass: true
