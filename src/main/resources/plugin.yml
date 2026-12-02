@@ -1,20 +1,21 @@
-name: MiraCombat
+name: ValkyriaCombat
+provides: [MiraCombat]
 version: 0.1.6
-main: com.mira.combat.MiraCombatPlugin
+main: com.valkyria.combat.ValkyriaCombatPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Configurable 1.7-style PvP mechanics for the Mira plugin ecosystem.
+description: Configurable 1.7-style PvP mechanics for Project Valkyria.
 depend: [MiraCore]
 
 commands:
-  miracombat:
-    description: MiraCombat administration and diagnostics.
+  valkyriacombat:
+    description: ValkyriaCombat administration and diagnostics.
     usage: /miracombat <status|test|reload|apply|dummy>
-    aliases: [mcombat]
+    aliases: [miracombat, mcombat]
     permission: miracombat.admin
 permissions:
   miracombat.admin:
-    description: Allows MiraCombat administration commands and PvP dummy management.
+    description: Allows ValkyriaCombat administration commands and PvP dummy management.
     default: op
   miracombat.restricted-items.bypass:
     description: Allows possession and use of items disabled by MiraCombat.
