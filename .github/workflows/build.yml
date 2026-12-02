@@ -50,7 +50,14 @@ jobs:
         with:
           gradle-version: '8.10'
       - name: Build baseline-compatible JAR
-        run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
+        run: |
+          for attempt in 1 2 3; do
+            if gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --refresh-dependencies --stacktrace; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 15
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: ValkyriaCombat_1.21.11-26.3
@@ -64,7 +71,7 @@ jobs:
           if gh release view valkyria-modern-1.21.11-26.3 >/dev/null 2>&1; then
             gh release upload valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCombat_1.21.11-26.3.jar --clobber
           else
-            gh release create valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCombat_1.21.11-26.3.jar --target "${{ github.sha }}" --title "ValkyriaCombat valkyria-modern-1.21.11-26.3" --notes "Compatibility release: one MiraCombat JAR targeting the shared Paper API surface from Minecraft 1.21.11 through 26.2. CI verifies both endpoints; production bytecode remains Java 21 compatible."
+            gh release create valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCombat_1.21.11-26.3.jar --target "${{ github.sha }}" --title "ValkyriaCombat valkyria-modern-1.21.11-26.3" --notes "Compatibility release: one ValkyriaCombat JAR targeting the shared Paper API surface from Minecraft 1.21.11 through 26.3. CI verifies both endpoints; production bytecode remains Java 21 compatible."
           fi
       - name: Verify published release asset
         if: success() && github.ref == 'refs/heads/main'
