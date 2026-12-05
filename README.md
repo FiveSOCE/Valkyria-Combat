@@ -8,7 +8,7 @@
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCombat_1.21.11-26.3.jar` | [Download modern ValkyriaCombat JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCombat_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaCombat passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
+**Build status:** Updated modern release published and verified by [CI run 47574265850](https://github.com/FiveSOCE/Valkyria-Combat/actions/runs/47574265850), source `5be4403`. In-game testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
