@@ -16,6 +16,7 @@ combat:
     enabled: true
     delete-message: "&cThis item is disabled and has been deleted."
     materials:
+      - TURTLE_HELMET
       - TRIDENT
       - MACE
       - SHIELD
@@ -23,7 +24,7 @@ combat:
       - WIND_CHARGE
       - RESPAWN_ANCHOR
       - END_CRYSTAL
-      - TOTEM_OF_UNDYING
+
       - HEAVY_CORE
       - BREEZE_ROD
       - TRIAL_KEY
