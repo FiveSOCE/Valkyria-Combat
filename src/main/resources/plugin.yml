@@ -8,6 +8,9 @@ description: Configurable 1.7-style PvP mechanics for Project Valkyria.
 depend: [MiraCore]
 
 commands:
+  deathrecap:
+    description: View your recent death recap
+    usage: /deathrecap [1-5]
   valkyriacombat:
     description: ValkyriaCombat administration and diagnostics.
     usage: /valkyriacombat <status|test|reload|apply|dummy>
