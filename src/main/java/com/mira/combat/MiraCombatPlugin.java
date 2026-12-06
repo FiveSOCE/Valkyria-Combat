@@ -47,6 +47,11 @@ public class MiraCombatPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WorldPolicyListener(worldPolicy), this);
         getServer().getPluginManager().registerEvents(new PvpDummyListener(dummies), this);
 
+        var recaps = new com.mira.combat.listener.DeathRecapListener(this);
+        getServer().getPluginManager().registerEvents(recaps, this);
+        getServer().getScheduler().runTaskTimer(this, recaps::cleanup, 1200L, 1200L);
+        java.util.Objects.requireNonNull(getCommand("deathrecap")).setExecutor(recaps::command);
+
         RegenerationListener regeneration = new RegenerationListener(this);
         getServer().getPluginManager().registerEvents(regeneration, this);
         getServer().getScheduler().runTaskTimer(this, regeneration, 20L, 20L);
