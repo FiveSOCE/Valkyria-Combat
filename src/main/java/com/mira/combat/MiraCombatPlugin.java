@@ -43,6 +43,9 @@ public class MiraCombatPlugin extends JavaPlugin {
         core.services().register(MiraCombatApi.class, api);
 
         getServer().getPluginManager().registerEvents(new CombatListener(this, profiles), this);
+        var legacyPearls = new com.mira.combat.listener.LegacyPearlListener(this);
+        getServer().getPluginManager().registerEvents(legacyPearls, this);
+        getServer().getScheduler().runTaskTimer(this, legacyPearls, 1L, 1L);
         getServer().getPluginManager().registerEvents(new ItemPolicyListener(this, itemPolicy), this);
         getServer().getPluginManager().registerEvents(new WorldPolicyListener(worldPolicy), this);
         getServer().getPluginManager().registerEvents(new PvpDummyListener(dummies), this);
