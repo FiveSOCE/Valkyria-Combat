@@ -69,3 +69,7 @@ Alias: `/miracombat` for `/mcombat`.
 | --- | --- | --- |
 | `miracombat.admin` | OP | Allows combat administration, diagnostics and PvP dummy management. |
 | `miracombat.restricted-items.bypass` | OP | Allows possession/use of items disabled by MiraCombat's restricted-item policy. |
+
+## Experimental legacy ender pearl collisions
+
+Enable `combat.ender-pearls.legacy-collision.enabled` on a staging server. The `string`, `open-fence-gates` and `cobwebs` switches restore approximate passable-block impacts using Paper ray tracing and a conservative pre-impact landing point. Normal solid-block and entity impacts remain native. Custom impacts use the standard ENDER_PEARL teleport cause and fall damage; native endermite spawning and exact 1.8 hitboxes are not reproduced. Destination checks reject obstructed landings and border crossings. The existing cooldown setting is unchanged. Validate with Factions protections and compare against 1.8.8 before production activation.
