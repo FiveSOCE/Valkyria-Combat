@@ -62,6 +62,12 @@ combat:
 
   ender-pearls:
     cooldown-ticks: 0
+    # Experimental legacy impact behaviour. Enable on staging first.
+    legacy-collision:
+      enabled: false
+      string: true
+      open-fence-gates: true
+      cobwebs: true
 
   regeneration:
     legacy-satiated-regeneration: true
