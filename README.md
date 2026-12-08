@@ -5,10 +5,10 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCombat_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/dev-1.18.2/MiraCombat_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCombat_1.21.11-26.3.jar` | [Download modern ValkyriaCombat JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCombat_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCombat_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Combat/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCombat_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaCombat passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
+**Build status:** Source `ade7301e` passed [CI run 47676807275](https://github.com/FiveSOCE/Valkyria-Combat/actions/runs/47676807275); published asset SHA-256: `5867e23192df64776b29f9e3a1d2ae5f46ae880d70ddbed402f6f8f1aec19078`.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -73,3 +73,8 @@ Alias: `/miracombat` for `/mcombat`.
 ## Experimental legacy ender pearl collisions
 
 Enable `combat.ender-pearls.legacy-collision.enabled` on a staging server. The `string`, `open-fence-gates` and `cobwebs` switches restore approximate passable-block impacts using Paper ray tracing and a conservative pre-impact landing point. Normal solid-block and entity impacts remain native. Custom impacts use the standard ENDER_PEARL teleport cause and fall damage; native endermite spawning and exact 1.8 hitboxes are not reproduced. Destination checks reject obstructed landings and border crossings. The existing cooldown setting is unchanged. Validate with Factions protections and compare against 1.8.8 before production activation.
+
+
+## Latest modern update
+
+Optional legacy ender-pearl collision handling is disabled by default; string, cobweb and open fence-gate handling can be configured.
